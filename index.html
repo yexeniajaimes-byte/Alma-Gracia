@@ -22,24 +22,602 @@
   </header>
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-content"><div class="eyebrow">BIENVENIDA A TU NUEVO ESTILO</div><h1>Camina con <em>alma.</em><br />Brilla con <em>gracia.</em></h1><p>Estilo con alma, elegancia con gracia.</p><a class="primary-button" href="#coleccion">Explorar colección <span>↗</span></a><div class="hero-foot">Elegancia en cada paso <span>✦</span> Detalles que enamoran</div></div>
+      <div class="hero-content"><div class="eyebrow">BIENVENIDA A NUESTRA TIENDA VIRTUAL </div><h1>Estilo con <em>alma.</em><br />Alma con <em>gracia.</em></h1><p>Descubre zapatos que reflejan tu esencia y hacen especial cada paso.</p><a class="primary-button" href="#coleccion">Explorar colección <span>↗</span></a><div class="hero-foot">Elegancia en cada paso <span>✦</span> Detalles que enamoran</div></div>
       <div class="hero-art"><div class="hero-ring"><img src="assets/zapato.svg" alt="Ilustración de zapato en tono vino" /></div><div class="vertical-word">ALMA Y GRACIA • CALZADO</div><div class="art-card"><span>✦</span> Tu estilo cuenta una historia.</div></div>
     </section>
     <div class="qualities"><span>✧ ESTILO ÚNICO</span><span>✧ ELEGANCIA ATEMPORAL</span><span>✧ DETALLES CON ENCANTO</span></div>
     <section id="coleccion" class="catalog section"><div class="section-head"><div><span class="eyebrow">DESCUBRE TUS FAVORITOS</span><h2>Nuestra <em>colección</em></h2><p>Encuentra ese par que habla de ti.</p></div><div class="filters"><label class="sr-only" for="search">Buscar zapatos</label><input id="search" type="search" placeholder="Buscar zapatos..." /><label class="sr-only" for="filter">Filtrar categoría</label><select id="filter"><option value="">Todas las categorías</option><option>Stilettos</option><option>Tacones</option><option>Baletas</option><option>Balerinas</option><option>Sandalias</option><option>Botas</option><option>Tenis</option><option>Otros</option></select></div></div>
       <div id="products" class="products"></div><p id="catalogMessage" class="empty" hidden></p>
     </section>
-    <section id="nosotros" class="story"><div class="story-flower">✿</div><div><span class="eyebrow">NUESTRA ESENCIA</span><h2>Más que zapatos,<br /><em>una forma de sentir.</em></h2><p>En Alma y Gracia creemos que la verdadera elegancia nace de ser tú misma. Creamos un espacio para descubrir zapatos que acompañen cada momento y expresen tu esencia.</p><a href="#coleccion" class="text-link">Descubrir mis favoritos →</a></div></section>
-    <section id="contacto" class="contact section"><div class="eyebrow">ESTAMOS PARA TI</div><h2>¿Encontraste tu <em>par ideal?</em></h2><p>Escríbenos y te ayudamos a elegir.</p><div class="contact-actions"><a id="whatsappLink" class="primary-button" href="#contacto">Consultar por WhatsApp ↗</a><a id="instagramLink" class="outline-button" href="#contacto" hidden target="_blank" rel="noopener noreferrer">Ver Instagram ↗</a></div></section>
+    <section id="nosotros" class="story"><div class="story-flower">✿</div><div><span class="eyebrow">NUESTRA ESENCIA</span><h2>Más que zapatos,<br /><em>una forma de sentir.</em></h2><p>En Alma y Gracia, cada paso tiene una historia y cada estilo merece brillar. Seleccionamos zapatos que reflejan tu personalidad, realzan tu elegancia y te acompañan en esos momentos que merecen ser inolvidables. Porque no se trata solo de cómo te ves, sino de cómo te sientes al caminar con ellos..</p><a href="#coleccion" class="text-link">Descubrir mis favoritos →</a></div></section>
+    <section id="contacto" class="contact section"><div class="eyebrow">ESTAMOS PARA TI</div><h2>¿Encontraste tu <em>par ideal?</em></h2><p>Escríbenos y te ayudamos a elegir.</p><div class="contact-actions"><a id="whatsappLink" class="primary-button" href="#contacto">Elegir WhatsApp ↗</a><a id="instagramLink" class="outline-button" href="#contacto" hidden target="_blank" rel="noopener noreferrer">Ver Instagram ↗</a></div></section>
   </main>
   <footer><div class="footer-brand">ALMA Y GRACIA <span>✦</span></div><p>Estilo con alma, elegancia con gracia.</p><small>© <span id="year"></span> Alma y Gracia. Todos los derechos reservados.</small></footer>
 
   <div id="overlay" class="overlay" hidden></div>
+  <aside id="whatsappPanel" class="drawer whatsapp-drawer" aria-label="Elegir contacto de WhatsApp" aria-hidden="true">
+    <div class="panel-head"><h3>¿Con quién deseas hablar?</h3><button class="close-btn" data-close aria-label="Cerrar">×</button></div>
+    <p class="muted">Selecciona uno de nuestros números de atención de Alma y Gracia.</p>
+    <div id="whatsappChoices" class="whatsapp-choices"></div>
+  </aside>
+
   <aside id="cartPanel" class="drawer" aria-label="Mis favoritos" aria-hidden="true"><div class="panel-head"><h3>Mis favoritos <span>♡</span></h3><button class="close-btn" data-close aria-label="Cerrar">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-footer"><div class="total">Total estimado <strong id="cartTotal">$0</strong></div><button class="primary-button full" id="orderButton">Consultar pedido por WhatsApp ↗</button><small>Los precios y la disponibilidad se confirman al contactar la tienda.</small></div></aside>
 
   <aside id="adminPanel" class="drawer admin-drawer" aria-label="Panel de administración" aria-hidden="true"><div class="panel-head"><h3>Panel de administración</h3><button class="close-btn" data-close aria-label="Cerrar">×</button></div>
-    <div id="adminLogin"><p class="muted">Inicia sesión para añadir o editar productos. Solo los administradores autorizados pueden modificar el catálogo.</p><form id="loginForm"><label>Correo electrónico<input id="loginEmail" type="email" required autocomplete="email" /></label><label>Contraseña<input id="loginPassword" type="password" required autocomplete="current-password" /></label><button class="primary-button full" type="submit">Entrar</button></form><p id="loginMessage" class="feedback" role="status"></p></div>
-    <div id="adminWorkspace" hidden><div class="admin-top"><span id="loggedEmail"></span><button id="logoutButton" class="small-button">Cerrar sesión</button></div><h4 id="formTitle">Agregar un producto</h4><form id="productForm"><input id="productId" type="hidden" /><label>Nombre del zapato *<input id="productName" type="text" maxlength="120" required placeholder="Ej. Tacón Aurora vino" /></label><label>Categoría *<select id="productCategory" required><option>Stilettos</option><option>Tacones</option><option>Baletas</option><option>Balerinas</option><option>Sandalias</option><option>Botas</option><option>Tenis</option><option>Otros</option></select></label><label>Precio en COP *<input id="productPrice" type="number" min="0" step="100" required placeholder="Ej. 159900" /></label><label>Tallas disponibles<input id="productSizes" type="text" placeholder="Ej. 35, 36, 37, 38" /></label><label>Descripción<textarea id="productDescription" rows="3" placeholder="Material, altura de tacón, color..."></textarea></label><label>Foto del zapato (JPG, PNG o WebP, máximo 5 MB)<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" /></label><p class="muted">Al editar, deja la foto vacía para conservar la actual.</p><label class="check"><input id="productFeatured" type="checkbox" /> Destacar en el catálogo</label><label class="check"><input id="productAvailable" type="checkbox" checked /> Mostrar en el catálogo</label><button id="saveButton" class="primary-button full" type="submit">Guardar producto</button><button id="cancelEdit" class="small-button" type="button" hidden>Cancelar edición</button></form><p id="adminMessage" class="feedback" role="status"></p><h4>Productos registrados</h4><div id="adminList" class="admin-list"></div></div>
+
+<!-- INICIO DE SESIÓN DEL ADMINISTRADOR -->
+<div id="adminLogin">
+
+  <p class="muted">
+    Inicia sesión para administrar los productos,
+    proveedores e inventario de Alma y Gracia.
+  </p>
+
+  <form id="loginForm">
+
+    <label>
+      Correo electrónico
+      <input
+        id="loginEmail"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="Correo del administrador"
+      />
+    </label>
+
+    <label>
+      Contraseña
+      <input
+        id="loginPassword"
+        type="password"
+        required
+        autocomplete="current-password"
+        placeholder="Ingresa tu contraseña"
+      />
+    </label>
+
+    <button
+      class="primary-button full"
+      type="submit">
+      Entrar al administrador
+    </button>
+
+  </form>
+
+  <p id="loginMessage"
+     class="feedback"
+     role="status"></p>
+
+</div>
+  
+<div id="adminWorkspace" hidden>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="admin-top">
+    <span id="loggedEmail"></span>
+    <button id="logoutButton" class="small-button" type="button">
+      Cerrar sesión
+    </button>
+  </div>
+
+  <div class="ag-admin">
+
+    <!-- MENÚ LATERAL -->
+    <nav class="ag-sidebar" aria-label="Navegación administrativa">
+
+      <div class="ag-brand">
+        <span>A&G</span>
+        <div>
+          <strong>ALMA Y GRACIA</strong>
+          <small>ADMINISTRACIÓN</small>
+        </div>
+      </div>
+
+      <p class="ag-menu-label">GENERAL</p>
+
+      <button type="button" class="ag-nav active"
+        data-admin-view="dashboard">
+        ◈ <span>Dashboard</span>
+      </button>
+
+      <p class="ag-menu-label">GESTIÓN DE TIENDA</p>
+
+      <button type="button" class="ag-nav"
+        data-admin-view="products">
+        ◇ <span>Productos</span>
+      </button>
+
+      <button type="button" class="ag-nav"
+        data-admin-view="variants">
+        ▦ <span>Variantes</span>
+      </button>
+
+      <button type="button" class="ag-nav"
+        data-admin-view="suppliers">
+        ♧ <span>Proveedores</span>
+      </button>
+
+      <p class="ag-menu-label">CONTROL</p>
+
+      <button type="button" class="ag-nav"
+        data-admin-view="inventory">
+        ▤ <span>Inventario</span>
+      </button>
+
+      <button type="button" class="ag-nav"
+        data-admin-view="movements">
+        ⇄ <span>Movimientos</span>
+      </button>
+
+      <button type="button" class="ag-nav"
+        data-admin-view="reports">
+        ◫ <span>Reportes</span>
+      </button>
+
+      <div class="ag-sidebar-footer">
+        <span>ALMA Y GRACIA</span>
+        <small>Estilo con alma, elegancia con gracia.</small>
+      </div>
+
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="ag-main">
+
+      <!-- DASHBOARD -->
+      <section class="ag-view" id="view-dashboard">
+
+        <div class="ag-page-heading">
+          <div>
+            <span class="ag-eyebrow">CENTRO DE CONTROL</span>
+            <h2>Bienvenida a tu tienda</h2>
+            <p>Administra cada detalle de Alma y Gracia.</p>
+          </div>
+          <span class="ag-date" id="adminDate"></span>
+        </div>
+
+        <div class="ag-stats">
+
+          <article class="ag-stat">
+            <span>Productos registrados</span>
+            <strong id="statProducts">0</strong>
+            <small>Referencias del catálogo</small>
+          </article>
+
+          <article class="ag-stat">
+            <span>Variantes</span>
+            <strong id="statVariants">0</strong>
+            <small>Colores y tallas</small>
+          </article>
+
+          <article class="ag-stat">
+            <span>Unidades disponibles</span>
+            <strong id="statStock">0</strong>
+            <small>Existencias actuales</small>
+          </article>
+
+          <article class="ag-stat">
+            <span>Proveedores</span>
+            <strong id="statSuppliers">0</strong>
+            <small>Proveedores activos</small>
+          </article>
+
+        </div>
+
+        <div class="ag-dashboard-card">
+          <span class="ag-eyebrow">TU NEGOCIO</span>
+          <h3>Cada detalle cuenta una historia.</h3>
+          <p>
+            Desde aquí podrás controlar tus productos,
+            existencias, proveedores y movimientos.
+          </p>
+
+          <button type="button" class="primary-button"
+            data-admin-view="products">
+            Administrar productos →
+          </button>
+        </div>
+
+        <h3 class="ag-section-title">Actividad reciente</h3>
+
+        <div id="dashboardRecent" class="ag-table-wrap">
+          <p class="muted">
+            Aquí aparecerán los últimos movimientos.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- PRODUCTOS -->
+      <section class="ag-view" id="view-products" hidden>
+
+        <div class="ag-page-heading">
+          <div>
+            <span class="ag-eyebrow">CATÁLOGO</span>
+            <h2>Productos</h2>
+            <p>Administra las referencias de tu colección.</p>
+          </div>
+        </div>
+
+        <div class="ag-module-card">
+
+          <h3 id="formTitle">Agregar un producto</h3>
+
+          <form id="productForm">
+
+            <input id="productId" type="hidden" />
+
+            <label>
+              Nombre del zapato *
+              <input id="productName" type="text"
+                maxlength="120" required
+                placeholder="Ej. Tacón Aurora vino" />
+            </label>
+
+            <label>
+              Categoría *
+              <select id="productCategory" required>
+                <option>Stilettos</option>
+                <option>Tacones</option>
+                <option>Baletas</option>
+                <option>Balerinas</option>
+                <option>Sandalias</option>
+                <option>Botas</option>
+                <option>Tenis</option>
+                <option>Otros</option>
+              </select>
+            </label>
+
+            <label>
+              Proveedor
+              <select id="productSupplier">
+                <option value="">Sin proveedor asignado</option>
+              </select>
+            </label>
+
+            <label>
+              Precio en COP *
+              <input id="productPrice" type="number"
+                min="0" step="100" required
+                placeholder="Ej. 159900" />
+            </label>
+
+            <label>
+              Tallas disponibles
+              <input id="productSizes" type="text"
+                placeholder="Ej. 35, 36, 37, 38" />
+            </label>
+
+            <label>
+              Descripción
+              <textarea id="productDescription" rows="3"
+                placeholder="Material, altura de tacón, color..."></textarea>
+            </label>
+
+            <label>
+              Foto del zapato (JPG, PNG o WebP, máximo 5 MB)
+              <input id="productImage" type="file"
+                accept="image/jpeg,image/png,image/webp" />
+            </label>
+
+            <p class="muted">
+              Al editar, deja la foto vacía para conservar la actual.
+            </p>
+
+            <label class="check">
+              <input id="productFeatured" type="checkbox" />
+              Destacar en el catálogo
+            </label>
+
+            <label class="check">
+              <input id="productAvailable" type="checkbox" checked />
+              Mostrar en el catálogo
+            </label>
+
+            <button id="saveButton"
+              class="primary-button full"
+              type="submit">
+              Guardar producto
+            </button>
+
+            <button id="cancelEdit"
+              class="small-button"
+              type="button" hidden>
+              Cancelar edición
+            </button>
+
+          </form>
+
+          <p id="adminMessage"
+            class="feedback" role="status"></p>
+
+        </div>
+
+        <div class="ag-module-card">
+          <h3>Productos registrados</h3>
+          <div id="adminList" class="admin-list"></div>
+        </div>
+
+      </section>
+
+      <!-- VARIANTES -->
+      <section class="ag-view" id="view-variants" hidden>
+
+        <div class="ag-page-heading">
+          <div>
+            <span class="ag-eyebrow">CARACTERÍSTICAS</span>
+            <h2>Variantes</h2>
+            <p>Controla cada combinación de color y talla.</p>
+          </div>
+        </div>
+
+        <div class="ag-module-card">
+          <h3>Variantes de productos</h3>
+          <div id="variantsContent">
+            <p class="muted">
+              Módulo pendiente de implementación.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- PROVEEDORES -->
+      <section class="ag-view" id="view-suppliers" hidden>
+
+        <div class="ag-page-heading">
+          <div>
+            <span class="ag-eyebrow">COMPRAS Y DISTRIBUCIÓN</span>
+            <h2>Proveedores</h2>
+            <p>Organiza tus contactos comerciales.</p>
+          </div>
+        </div>
+
+        <div class="ag-module-card">
+          <h3>Directorio de proveedores</h3>
+
+<div id="suppliersContent">
+
+  <form id="supplierForm" class="ag-supplier-form">
+
+    <input type="hidden" id="supplierId">
+
+    <label>Nombre del proveedor *
+      <input
+        id="supplierName"
+        type="text"
+        required
+        maxlength="150"
+        placeholder="Ej. Calzado Elegancia">
+    </label>
+
+    <label>Persona de contacto
+      <input
+        id="supplierContact"
+        type="text"
+        placeholder="Nombre del asesor">
+    </label>
+
+    <label>Número de WhatsApp
+      <input
+        id="supplierWhatsapp"
+        type="tel"
+        placeholder="Ej. 573001234567">
+    </label>
+
+    <label>Ciudad
+      <input id="supplierCity" type="text" maxlength="100" placeholder="Ciudad del proveedor">
+    </label>
+
+    <label>Estilos o líneas
+      <input id="supplierLines" type="text" maxlength="180" placeholder="Ej. Tacones, baletas, sandalias">
+    </label>
+
+    <label>Instagram
+      <input
+        id="supplierInstagram"
+        type="text"
+        placeholder="@proveedor">
+    </label>
+
+    <label>Observaciones
+      <textarea
+        id="supplierNotes"
+        rows="3"
+        placeholder="Estilos, condiciones de compra, entregas..."></textarea>
+    </label>
+
+    <label class="check">
+      <input id="supplierActive"
+        type="checkbox" checked>
+      Proveedor activo
+    </label>
+
+    <button id="supplierSaveButton"
+      class="primary-button full"
+      type="submit">
+      Guardar proveedor
+    </button>
+
+    <button id="supplierCancelButton"
+      class="small-button"
+      type="button" hidden>
+      Cancelar edición
+    </button>
+
+    <p id="supplierMessage"
+      class="feedback"
+      role="status"></p>
+
+  </form>
+
+  <h3 class="ag-section-title">
+    Proveedores registrados
+  </h3>
+
+  <div id="supplierList" class="admin-list">
+    <p class="muted">
+      Aquí aparecerán tus proveedores registrados.
+    </p>
+  </div>
+
+</div>
+
+  
+        </div>
+
+      </section>
+
+      <!-- INVENTARIO -->
+      <section class="ag-view" id="view-inventory" hidden>
+
+        <div class="ag-page-heading">
+          <div>
+            <span class="ag-eyebrow">EXISTENCIAS</span>
+            <h2>Inventario</h2>
+            <p>Consulta las unidades disponibles por variante.</p>
+          </div>
+        </div>
+
+        <div class="ag-module-card">
+
+<div id="inventoryContent">
+
+  <!-- RESUMEN DE INVENTARIO -->
+  <div class="ag-stats">
+    <article class="ag-stat">
+      <span>Unidades disponibles</span>
+      <strong id="inventoryTotal">0</strong>
+      <small>Existencias totales</small>
+    </article>
+
+    <article class="ag-stat">
+      <span>Variantes activas</span>
+      <strong id="inventoryVariants">0</strong>
+      <small>Referencias de inventario</small>
+    </article>
+
+    <article class="ag-stat">
+      <span>Stock bajo</span>
+      <strong id="inventoryLow">0</strong>
+      <small>Variantes con 2 unidades o menos</small>
+    </article>
+
+    <article class="ag-stat">
+      <span>Sin existencias</span>
+      <strong id="inventoryEmpty">0</strong>
+      <small>Variantes agotadas</small>
+    </article>
+  </div>
+
+  <!-- REGISTRAR MOVIMIENTO -->
+  <div class="ag-module-card">
+    <h3>Registrar movimiento de inventario</h3>
+
+    <form id="inventoryMovementForm">
+
+      <label>Producto, color y talla *
+        <select id="inventoryVariant" required>
+          <option value="">Seleccionar variante</option>
+        </select>
+      </label>
+
+      <label>Tipo de movimiento *
+        <select id="inventoryMovementType" required>
+          <option value="entrada">Entrada de mercancía</option>
+          <option value="salida">Salida de mercancía</option>
+          <option value="ajuste">Ajuste de inventario</option>
+        </select>
+      </label>
+
+      <label>Cantidad *
+        <input id="inventoryQuantity"
+          type="number" min="1" step="1"
+          required placeholder="Ej. 5">
+      </label>
+
+      <label>Observaciones
+        <textarea id="inventoryNote" rows="3"
+          placeholder="Ej. Compra de nueva mercancía..."></textarea>
+      </label>
+
+      <button type="submit"
+        id="inventorySaveButton"
+        class="primary-button full">
+        Registrar movimiento
+      </button>
+
+    </form>
+
+    <p id="inventoryMessage" class="feedback"
+      role="status"></p>
+  </div>
+
+  <!-- EXISTENCIAS -->
+  <div class="ag-module-card">
+    <h3>Existencias por variante</h3>
+
+    <div id="inventoryTable">
+      <p class="muted">Cargando inventario...</p>
+    </div>
+  </div>
+
+</div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- MOVIMIENTOS -->
+      <section class="ag-view" id="view-movements" hidden>
+
+        <div class="ag-page-heading">
+          <div>
+            <span class="ag-eyebrow">TRAZABILIDAD</span>
+            <h2>Movimientos</h2>
+            <p>Registra entradas, salidas y ajustes.</p>
+          </div>
+        </div>
+
+        <div class="ag-module-card">
+          <h3>Historial de movimientos</h3>
+          <div id="movementsContent">
+            <p class="muted">
+              Módulo pendiente de implementación.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- REPORTES -->
+      <section class="ag-view" id="view-reports" hidden>
+
+        <div class="ag-page-heading">
+          <div>
+            <span class="ag-eyebrow">ANÁLISIS</span>
+            <h2>Reportes</h2>
+            <p>Consulta el estado general de tu inventario.</p>
+          </div>
+        </div>
+
+        <div class="ag-module-card">
+          <h3>Informes de gestión</h3>
+          <div id="reportsContent">
+            <p class="muted">
+              Módulo pendiente de implementación.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+</div>
+
   </aside>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
